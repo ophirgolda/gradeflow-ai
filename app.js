@@ -1175,9 +1175,8 @@ function renderCalendarItem(item) {
 
 function renderAnnouncements() {
   const announcements = announcementsForCurrentRole();
-  const action = currentRole() === "teacher" ? `<button class="button primary" data-action="open-modal" data-modal="announcement">${icon.plus()} New Announcement</button>` : "";
   return `
-    ${pageHeader("Announcements", currentRole() === "teacher" ? "Post clear updates for a class." : "Updates from your teachers.", action)}
+    ${pageHeader("Announcements", currentRole() === "teacher" ? "Post clear updates for a class." : "Updates from your teachers.")}
     <div class="announcement-feed">
       ${announcements.length ? announcements.map(renderAnnouncementCard).join("") : `<div class="empty"><div>${icon.megaphone()}<p><strong>No announcements yet</strong></p><p>${currentRole() === "teacher" ? "Post a simple update when students need to know something." : "Class updates will appear here."}</p></div></div>`}
     </div>
@@ -1517,17 +1516,6 @@ function renderModalBody(modal) {
           </div>
         </details>
         <button class="button primary" ${state.data.classes.length ? "" : "disabled"}>Create Assignment</button>
-      </form>
-    `;
-  }
-  if (modal.type === "announcement") {
-    const selectedClassId = modal.classId || state.params.classId || state.data.classes[0]?.id || "";
-    return `
-      <form class="form-grid" data-action="create-announcement">
-        <label>Class<select name="classId" required>${state.data.classes.map((klass) => `<option value="${klass.id}" ${klass.id === selectedClassId ? "selected" : ""}>${escapeHtml(klass.name)}</option>`).join("")}</select></label>
-        <label>Title<input name="title" placeholder="Reminder for tomorrow" required /></label>
-        <label>Message<textarea name="body" placeholder="Write a short class update..." required></textarea></label>
-        <button class="button primary">Post Announcement</button>
       </form>
     `;
   }
